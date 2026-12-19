@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سعر — مقارنة سعر الوحدة: الأرخص للكيلو واللتر | Eng Amer Karim · AK125</title>
+<meta name="description" content="قارن لحد 4 عروض بنفس المنتج: احسب سعر الكيلو أو اللتر أو القطعة، ورتّب من الأرخص للأغلى، واعرف الفرق بالنسبة المئوية.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarimhm","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
+</script>
+<style>
+  :root{
+    --bg:#080a08; --bg2:#0e120e; --card:#121812; --card2:#1a221a;
+    --line:rgba(180,240,150,.16); --line2:rgba(255,255,255,.08);
+    --lime:#b4f096; --lime2:#dcffc9; --gold:#ffd479; --rose:#ff9f9f;
+    --txt:#f1f6ee; --dim:#a6b3a0; --r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1000px 520px at 84% -10%, rgba(180,240,150,.13), transparent 62%), var(--bg);
+    color:var(--txt);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
+    line-height:1.78;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--lime2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  header.site{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:linear-gradient(180deg,rgba(8,10,8,.95),rgba(8,10,8,.72));border-bottom:1px solid var(--line)}
+  .topbar{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .ak{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--lime),#5f9c48);color:#0a1405;font-weight:900;font-size:14px}
+  .brand .nm{font-size:15px;font-weight:700}
+  .brand .id{font-size:12px;color:var(--lime2);font-weight:600;opacity:.9}
+  nav.main{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+  nav.main a{color:var(--dim);font-size:14px;padding:8px 12px;border-radius:11px;border:1px solid transparent}
+  nav.main a:hover{color:var(--txt);background:rgba(255,255,255,.05);text-decoration:none}
+  .snd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);font-family:inherit;
+    background:rgba(255,255,255,.04);border:1px solid var(--line2);padding:7px 12px;border-radius:12px;cursor:pointer}
+  .snd[aria-pressed="true"]{color:var(--lime);border-color:rgba(180,240,150,.45);background:rgba(180,240,150,.10)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#63705f}
+  .snd[aria-pressed="true"] .dot{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+
+  .hero{border-bottom:1px solid var(--line)}
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:44px 0 40px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--lime2);
+    border:1px solid var(--line);background:rgba(180,240,150,.07);padding:5px 12px;border-radius:999px}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.25;margin:14px 0 10px;letter-spacing:-.5px}
+  h1 span{color:var(--gold)}
+  .lead{color:var(--dim);font-size:16.5px;max-width:52ch;margin:0 0 18px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:14px;padding:9px 14px;min-width:120px}
+  .stat b{display:block;font-size:19px;color:var(--lime2);font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--dim)}
+
+  .scene{position:relative;height:320px;border-radius:26px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%, #17251a, #070a07 72%);border:1px solid var(--line2);
+    padding:24px 20px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+  .bars{display:flex;align-items:flex-end;gap:12px;height:200px}
+  .bcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+  .bcol .fill{width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--lime),#4e8a3c);transition:height .5s}
+  .bcol.cheap .fill{background:linear-gradient(180deg,var(--gold),#b88b32)}
+  .bcol span{font-size:10.5px;color:var(--dim);font-family:ui-monospace,Menlo,monospace;direction:ltr}
+  .scene-cap{position:absolute;top:12px;inset-inline-start:14px;font-size:12px;color:#d8e6d2;
+    background:rgba(4,7,4,.7);border:1px solid var(--line2);padding:6px 11px;border-radius:10px}
+
+  section{padding:46px 0;border-bottom:1px solid var(--line2);scroll-margin-top:78px}
+  .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+  h2{font-size:clamp(22px,3.2vw,30px);margin:0;letter-spacing:-.3px}
+  .sec-h p{margin:0;color:var(--dim);font-size:14px;max-width:48ch}
+  .tnum{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+
+  .panel{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:20px}
+  .offer{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr;gap:10px;margin-bottom:10px}
+  .offer-head{font-size:12px;color:var(--dim);margin-bottom:6px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:12.5px;color:var(--dim)}
+  input[type=text],input[type=number],select{font-family:inherit;font-size:14.5px;color:var(--txt);background:var(--card2);
+    border:1px solid var(--line2);border-radius:12px;padding:10px 11px;width:100%}
+  input[type=number]{direction:ltr;text-align:left}
+  select{direction:rtl;text-align:right}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button.act{font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;padding:12px 18px;border-radius:13px;
+    border:1px solid var(--line);background:linear-gradient(160deg,rgba(180,240,150,.22),rgba(180,240,150,.06));color:var(--lime2)}
+  button.act:hover{border-color:var(--lime);color:#fff}
+  button.act.ghost{background:rgba(255,255,255,.03);color:var(--txt);border-color:var(--line2)}
+  .hint{font-size:12.5px;color:var(--dim);margin:12px 0 0}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+  .kv{background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:11px 13px}
+  .kv span{display:block;font-size:11.5px;color:var(--dim)}
+  .kv b{font-size:17px;color:var(--lime2);font-variant-numeric:tabular-nums}
+  .kv.hi{border-color:rgba(255,212,121,.45);background:rgba(255,212,121,.10)}
+  .kv.hi b{color:var(--gold)}
+
+  .tablewrap{margin-top:18px;overflow-x:auto;border:1px solid var(--line2);border-radius:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+  thead th{text-align:right;font-size:12px;font-weight:600;color:var(--dim);background:rgba(255,255,255,.035);
+    padding:10px 12px;border-bottom:1px solid var(--line2);white-space:nowrap}
+  tbody td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);font-variant-numeric:tabular-nums}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr.best{background:rgba(255,212,121,.10);font-weight:700}
+  .tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,212,121,.5);color:var(--gold)}
+
+  .about{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+  .about p{color:var(--dim);margin:0 0 10px}
+  .note{background:rgba(180,240,150,.08);border:1px solid rgba(180,240,150,.28);border-radius:16px;padding:16px}
+  .note b{color:var(--lime2)}
+  .note p{margin:6px 0 0;font-size:14px}
+
+  footer.site{padding:26px 0 34px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:13.5px}
+  .foot .who{display:flex;align-items:center;gap:10px;color:var(--txt);font-weight:600}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;padding:30px 0 26px}
+    .scene{height:270px;order:-1}
+    .offer{grid-template-columns:1fr 1fr}
+    .about{grid-template-columns:1fr}
+    nav.main{display:none}
+    .topbar{height:58px}
+  }
+  @media (max-width:560px){
+    .offer{grid-template-columns:1fr}
+    section{padding:34px 0}
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap topbar">
+    <div class="brand">
+      <div class="ak">AK</div>
+      <div>
+        <div class="nm">Eng Amer Karim</div>
+        <div class="id">AK125</div>
+      </div>
+    </div>
+    <nav class="main">
+      <a href="#offers">العروض</a>
+      <a href="#result">النتيجة</a>
+      <a href="#table">الترتيب</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button"><span class="dot"></span><span id="sndTxt">صوت: مقفول</span></button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker">● سعر الكيلو · اللتر · القطعة</span>
+      <h1>سعر<span>.</span> الأرخص للكيلو<br>ولا للأغلى؟</h1>
+      <p class="lead">اكتب لحد 4 عروض لنفس المنتج بأحجام مختلفة، والصفحة تحسب سعر الوحدة لكل عرض، وترتّبهم من الأرخص للأغلى، وتقول لك الفرق بالنسبة المئوية وقد إيه توفير على الكمية اللي بتشتريها.</p>
+      <div class="stats">
+        <div class="stat"><b id="stCheap">52.00</b><span>أرخص سعر وحدة</span></div>
+        <div class="stat"><b id="stDiff">10.3%</b><span>فرق عن التاني</span></div>
+        <div class="stat"><b id="stSave">6.00</b><span>توفير للوحدة</span></div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="scene-cap" id="cap">الأعمدة بترتّب نفسها: الأرخص أول واحد</div>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="offers">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>العروض</h2>
+      <p>نفس المنتج بأحجام مختلفة. الوحدة بتوحّد المقارنة (كجم/جم و لتر/مل و قطعة).</p>
+    </div>
+    <div class="panel">
+      <div id="offerRows"></div>
+      <div class="btns">
+        <button class="act" id="goBtn" type="button">قارن</button>
+        <button class="act ghost" id="resetBtn" type="button">رجّع المثال</button>
+        <button class="act ghost" id="clearBtn" type="button">فضّي الخانات</button>
+      </div>
+      <p class="hint" id="hint">المقارنة على سعر الوحدة بس — مش على الجودة ولا على تكلفة المواصلات ولا على مدة الصلاحية.</p>
+    </div>
+  </div>
+</section>
+
+<section id="result">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>النتيجة</h2>
+      <p>أرخص عرض، والفرق بينه وبين اللي بعده.</p>
+    </div>
+    <div class="cards" id="resultCards"></div>
+    <p class="hint" id="resultHint"></p>
+  </div>
+</section>
+
+<section id="table">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>الترتيب</h2>
+      <p>كل العروض بسعر الوحدة، من الأرخص للأغلى.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th>العرض</th><th>السعر</th><th>الكمية</th><th>سعر الوحدة</th><th>الفرق عن الأرخص</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-h"><h2>عن المشروع</h2><p>المعادلة، والوحدات، وإيه اللي مش داخل في المقارنة.</p></div>
+    <div class="about">
+      <div>
+        <p>سعر الوحدة = السعر ÷ الكمية بعد توحيد الوحدة. الجرام بيتحول لكيلوجرام (÷1000)، والملليلتر بيتحول للتر (÷1000)، والقطعة والعلبة بيتقارنوا كقطعة.</p>
+        <p>العروض بتتقارن جوه نفس المجموعة بس: الأوزان مع بعض، الأحجام مع بعض، والقطع مع بعض — عشان ما تقارنش كيلو أرز بلتر لبن. الفرق بالنسبة المئوية = (سعر أغلى عرض − سعر أرخص عرض) ÷ سعر أغلى عرض × 100.</p>
+      </div>
+      <div>
+        <div class="note">
+          <b>إيه اللي تقدر تعمله هنا</b>
+          <p>1. تدخل لحد 4 عروض وتشوف سعر الوحدة.<br>
+          2. تعرف الأرخص فيهم فورًا.<br>
+          3. تشوف الفرق بالنسبة المئوية.<br>
+          4. تعرف التوفير لكل وحدة.<br>
+          5. تقارن أوزان وأحجام وقطع كل واحد لوحده.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div class="who"><div class="ak" style="width:30px;height:30px;border-radius:9px;font-size:11px">AK</div><span>Eng Amer Karim · AK125</span></div>
+    <div>سعر — مقارنة سعر الوحدة · <span id="yr">2026</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var UNITS = [
+    {v:"kg", label:"كيلوجرام", group:"weight", base:"كجم"},
+    {v:"g",  label:"جرام",     group:"weight", base:"كجم"},
+    {v:"l",  label:"لتر",      group:"volume", base:"لتر"},
+    {v:"ml", label:"ملليلتر",  group:"volume", base:"لتر"},
+    {v:"pc", label:"قطعة",     group:"count",  base:"قطعة"}
+  ];
+  var SAMPLE = [
+    {name:"أرز — كيس 5 كجم", price:260, qty:5,  unit:"kg"},
+    {name:"أرز — كيس 1 كجم", price:58,  qty:1,  unit:"kg"},
+    {name:"لبن — 1 لتر",     price:32,  qty:1,  unit:"l"},
+    {name:"لبن — 900 مل",    price:27,  qty:900,unit:"ml"}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = {sound:false};
+
+  function unitInfo(v){
+    for(var i=0;i<UNITS.length;i++){ if(UNITS[i].v === v) return UNITS[i]; }
+    return UNITS[0];
+  }
+
+  function buildRows(){
+    var box = $("offerRows");
+    box.innerHTML = "";
+    var head = document.createElement("div");
+    head.className = "offer";
+    head.innerHTML = '<div class="offer-head">اسم العرض</div><div class="offer-head">السعر</div><div class="offer-head">الكمية</div><div class="offer-head">الوحدة</div>';
+    box.appendChild(head);
+
+    for(var i = 0; i < 4; i++){
+      var row = document.createElement("div");
+      row.className = "offer";
+      row.innerHTML =
+        '<div class="field"><input type="text" id="name' + i + '" placeholder="اسم المنتج والحجم"></div>' +
+        '<div class="field"><input type="number" min="0" step="0.01" id="price' + i + '" placeholder="0"></div>' +
+        '<div class="field"><input type="number" min="0" step="1" id="qty' + i + '" placeholder="0"></div>' +
+        '<div class="field"><select id="unit' + i + '">' +
+          UNITS.map(function(u){ return '<option value="' + u.v + '">' + u.label + '</option>'; }).join("") +
+        '</select></div>';
+      box.appendChild(row);
+      (function(idx){
+        ["name","price","qty","unit"].forEach(function(f){
+          $(f + idx).addEventListener("input", render);
+        });
+        $("unit" + idx).addEventListener("change", render);
+      })(i);
+    }
+  }
+
+  function loadSample(){
+    SAMPLE.forEach(function(s, i){
+      $("name" + i).value = s.name;
+      $("price" + i).value = s.price;
+      $("qty" + i).value = s.qty;
+      $("unit" + i).value = s.unit;
+    });
+    render();
+  }
+
+  function money(x){
+    var n = Math.round(x * 100) / 100;
+    return n.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function r1(x){ return Math.round(x * 10) / 10; }
+
+  function collect(){
+    var out = [];
+    for(var i = 0; i < 4; i++){
+      var name = ($("name" + i).value || "").trim();
+      var price = parseFloat($("price" + i).value);
+      var qty = parseFloat($("qty" + i).value);
+      var unit = $("unit" + i).value;
+      if(!name || !(price > 0) || !(qty > 0)) continue;
+      var u = unitInfo(unit);
+      var baseQty = (unit === "g" || unit === "ml") ? qty / 1000 : qty;
+      out.push({name:name, price:price, qty:qty, unit:unit, group:u.group, baseLabel:u.base,
+        baseQty:baseQty, perUnit:price / baseQty});
+    }
+    return out;
+  }
+
+  function render(){
+    var offers = collect();
+    var byGroup = {};
+    offers.forEach(function(o){
+      if(!byGroup[o.group]) byGroup[o.group] = [];
+      byGroup[o.group].push(o);
+    });
+
+    var best = null, second = null;
+    Object.keys(byGroup).forEach(function(g){
+      byGroup[g].sort(function(a, b){ return a.perUnit - b.perUnit; });
+      var arr = byGroup[g];
+      if(!best || arr[0].perUnit < best.perUnit){ best = arr[0]; }
+      if(arr.length > 1){
+        if(!second || arr[1].perUnit < second.perUnit){ second = arr[1]; }
+      }
+    });
+
+    var cards = $("resultCards");
+    cards.innerHTML = "";
+    if(best){
+      var diffPct = second ? (second.perUnit - best.perUnit) / second.perUnit * 100 : 0;
+      var items = [
+        ["أرخص عرض", best.name],
+        ["سعر وحدته", money(best.perUnit) + " / " + best.baseLabel],
+        ["العرض التاني", second ? (second.name + " — " + money(second.perUnit) + " / " + second.baseLabel) : "مفيش عرض تاني في نفس الوحدة"],
+        ["الفرق", second ? (r1(diffPct) + "% أرخص") : "—"],
+        ["التوفير للوحدة", second ? (money(second.perUnit - best.perUnit) + " / " + best.baseLabel) : "—"]
+      ];
+      items.forEach(function(it, i){
+        var el = document.createElement("div");
+        el.className = "kv" + (i === 1 ? " hi" : "");
+        el.innerHTML = '<span>' + it[0] + '</span><b>' + it[1] + '</b>';
+        cards.appendChild(el);
+      });
+      $("stCheap").textContent = money(best.perUnit);
+      $("stDiff").textContent = second ? r1(diffPct) + "%" : "—";
+      $("stSave").textContent = second ? money(second.perUnit - best.perUnit) : "—";
+      $("resultHint").textContent = second
+        ? ("أرخص عرض هو «" + best.name + "» بسعر " + money(best.perUnit) + " لكل " + best.baseLabel + "، والتاني «" + second.name + "» بسعر " + money(second.perUnit) + " — فرق " + r1(diffPct) + "%. المقارنة على سعر الوحدة بس.")
+        : "محتاج عرضين على الأقل بنفس الوحدة عشان المقارنة تبقى عادلة.";
+    } else {
+      cards.innerHTML = '<div class="kv"><span>مفيش عروض</span><b>اكتب اسم وسعر وكمية</b></div>';
+      $("stCheap").textContent = "—";
+      $("stDiff").textContent = "—";
+      $("stSave").textContent = "—";
+      $("resultHint").textContent = "اكتب عرضين على الأقل بنفس الوحدة.";
+    }
+
+    // table: sorted within groups
+    var tb = $("tbody");
+    tb.innerHTML = "";
+    var idx = 0;
+    Object.keys(byGroup).forEach(function(g){
+      byGroup[g].forEach(function(o, i){
+        idx++;
+        var tr = document.createElement("tr");
+        if(best && o === best) tr.className = "best";
+        var unitName = unitInfo(o.unit).label;
+        var diff = best ? ((o.perUnit - best.perUnit) / best.perUnit * 100) : 0;
+        tr.innerHTML = '<td class="tnum">' + idx + '</td>' +
+          '<td>' + o.name + (best && o === best ? ' <span class="tag">الأرخص</span>' : '') + '</td>' +
+          '<td class="tnum">' + money(o.price) + '</td>' +
+          '<td class="tnum">' + o.qty + ' ' + unitName + '</td>' +
+          '<td class="tnum">' + money(o.perUnit) + ' / ' + o.baseLabel + '</td>' +
+          '<td class="tnum">' + (best && o === best ? "—" : "+" + r1(diff) + "%") + '</td>';
+        tb.appendChild(tr);
+      });
+    });
+    if(!idx){
+      var tr0 = document.createElement("tr");
+      tr0.innerHTML = '<td colspan="6" style="color:#a6b3a0">مفيش عروض مكتملة.</td>';
+      tb.appendChild(tr0);
+    }
+
+    // bars
+    var bars = $("bars");
+    bars.innerHTML = "";
+    var list = offers.slice().sort(function(a, b){ return a.perUnit - b.perUnit; }).slice(0, 4);
+    var max = list.length ? list[list.length - 1].perUnit : 1;
+    list.forEach(function(o){
+      var h = Math.max(8, o.perUnit / max * 170);
+      var el = document.createElement("div");
+      el.className = "bcol" + (best && o === best ? " cheap" : "");
+      el.innerHTML = '<div class="fill" style="height:' + h.toFixed(1) + 'px"></div><span>' + money(o.perUnit) + '</span>';
+      bars.appendChild(el);
+    });
+    $("cap").textContent = best ? ("الأرخص: " + money(best.perUnit) + " / " + best.baseLabel) : "اكتب عروضك فوق";
+  }
+
+  // ---------- sound ----------
+  var ac = null;
+  function tick(){
+    if(!state.sound) return;
+    try{
+      if(!ac){ var AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); }
+      if(ac.state === "suspended"){ ac.resume(); }
+      var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(660, t);
+      o.frequency.exponentialRampToValueAtTime(880, t + 0.08);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.1, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.15);
+    }catch(e){}
+  }
+  function setSound(on){
+    state.sound = on;
+    $("sndBtn").setAttribute("aria-pressed", on ? "true" : "false");
+    $("sndTxt").textContent = on ? "صوت: مفتوح" : "صوت: مقفول";
+    if(on) tick();
+  }
+
+  // ---------- wiring ----------
+  buildRows();
+  loadSample();
+  $("goBtn").addEventListener("click", function(){ render(); tick(); });
+  $("resetBtn").addEventListener("click", function(){ loadSample(); tick(); });
+  $("clearBtn").addEventListener("click", function(){
+    for(var i = 0; i < 4; i++){
+      $("name" + i).value = ""; $("price" + i).value = ""; $("qty" + i).value = "";
+    }
+    render(); tick();
+  });
+  $("sndBtn").addEventListener("click", function(){ setSound(!state.sound); });
+  $("yr").textContent = new Date().getFullYear();
+
+  // verification hook
+  window.__seer = {
+    set: function(arr){
+      for(var i = 0; i < 4; i++){
+        var o = arr[i];
+        $("name" + i).value = o ? o.name : "";
+        $("price" + i).value = o ? o.price : "";
+        $("qty" + i).value = o ? o.qty : "";
+        $("unit" + i).value = o ? o.unit : "kg";
+      }
+      render();
+      return window.__seer.state();
+    },
+    state: function(){
+      var offers = collect();
+      var byGroup = {};
+      offers.forEach(function(o){ (byGroup[o.group] = byGroup[o.group] || []).push(o); });
+      var groups = {};
+      var best = null, second = null;
+      Object.keys(byGroup).forEach(function(g){
+        byGroup[g].sort(function(a, b){ return a.perUnit - b.perUnit; });
+        groups[g] = byGroup[g].map(function(o){ return {name:o.name, perUnit:Math.round(o.perUnit*100)/100, base:o.baseLabel}; });
+        if(!best || byGroup[g][0].perUnit < best.perUnit) best = byGroup[g][0];
+        if(byGroup[g].length > 1 && (!second || byGroup[g][1].perUnit < second.perUnit)) second = byGroup[g][1];
+      });
+      return {
+        groups: groups,
+        best: best ? {name:best.name, perUnit:Math.round(best.perUnit*100)/100, base:best.baseLabel} : null,
+        second: second ? {name:second.name, perUnit:Math.round(second.perUnit*100)/100} : null,
+        diffPct: second ? Math.round((second.perUnit - best.perUnit)/second.perUnit*1000)/10 : null,
+        savePerUnit: second ? Math.round((second.perUnit - best.perUnit)*100)/100 : null
+      };
+    }
+  };
+})();
+</script>
+</body>
+</html>
